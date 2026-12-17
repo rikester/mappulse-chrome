@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>MapPulse — Local Business Audit &amp; Lead Clipper</title>
+  <link rel="stylesheet" href="sidepanel.css" />
+</head>
+<body>
+  <header class="header">
+    <div>
+      <h1>MapPulse</h1>
+      <p class="sub">Local Business Audit &amp; Lead Clipper</p>
+    </div>
+    <span class="pill" id="quotaPill">0 / 15 Free</span>
+  </header>
+
+  <section class="actions">
+    <button type="button" class="btn btn-primary" id="auditBtn">+ Audit &amp; Clip Listing</button>
+    <button type="button" class="btn btn-sec" id="toggleAddBtn">Manual</button>
+  </section>
+
+  <div id="statusMsg" class="status-msg" hidden></div>
+
+  <form id="manualForm" class="card" hidden>
+    <input id="mName" placeholder="Business Name *" required />
+    <div class="row-2">
+      <input id="mTrade" placeholder="Trade (e.g. Handyman)" />
+      <input id="mCity" placeholder="City (e.g. Austin TX)" />
+    </div>
+    <div class="row-2">
+      <input id="mPhone" placeholder="Phone" />
+      <input id="mWebsite" placeholder="Website" />
+    </div>
+    <input id="mQuote" placeholder="Missed-call review quote (optional)" />
+    <button type="submit" class="btn btn-primary" style="width:100%;">Save Lead</button>
+  </form>
+
+  <section class="toolbar">
+    <select id="filterStatus" aria-label="Filter status">
+      <option value="ALL">All Leads</option>
+      <option value="new">New</option>
+      <option value="contacted">Contacted</option>
+      <option value="replied">Replied</option>
+      <option value="won">Won</option>
+    </select>
+    <button type="button" class="btn btn-sec" id="exportCsvBtn">Export CSV</button>
+    <button type="button" class="btn btn-sec" id="copyMdBtn">Copy MD</button>
+  </section>
+
+  <main id="leadsList" class="list"></main>
+
+  <footer class="footer">
+    <div id="proStatus">Free tier: 15 saved leads.</div>
+    <div class="row-2" style="margin-top:6px;">
+      <input id="proKeyInput" placeholder="Pro Key (MP-PRO-...)" />
+      <button type="button" class="btn btn-sec" id="unlockProBtn">Unlock Pro</button>
+    </div>
+  </footer>
+
+  <script type="module" src="sidepanel.js"></script>
+</body>
+</html>

@@ -1,0 +1,10 @@
+{
+  "name": "mappulse-chrome",
+  "version": "1.0.0",
+  "description": "Local Business & Google Maps Audit + Lead Clipper Chrome Side-Panel Extension.",
+  "type": "module",
+  "scripts": {
+    "test": "node --test test/*.test.js"
+  },
+  "license": "MIT"
+}
