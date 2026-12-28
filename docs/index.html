@@ -57,6 +57,30 @@
     </div>
 
     <div class="card">
+      <div style="display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:10px;">
+        <h2 style="margin:0;">Live Local Business Audit &amp; Missed-Call Pain Scorer</h2>
+        <button id="mpSampleBtn" type="button" style="background:#211d4a;color:#fdba74;border:1px solid #3b356e;border-radius:8px;padding:6px 12px;cursor:pointer;font-weight:700;">Load Sample HVAC Listing</button>
+      </div>
+      <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:10px;margin-bottom:10px;">
+        <label style="font-size:0.84rem;color:#cbd5e1;">Business Name<input id="mpName" type="text" value="Apex Heating & Air" style="width:100%;margin-top:4px;padding:8px;border-radius:8px;border:1px solid #3b356e;background:#0b0a1d;color:#f8fafc;" /></label>
+        <label style="font-size:0.84rem;color:#cbd5e1;">Google Rating<input id="mpRating" type="number" step="0.1" min="1" max="5" value="4.2" style="width:100%;margin-top:4px;padding:8px;border-radius:8px;border:1px solid #3b356e;background:#0b0a1d;color:#f8fafc;" /></label>
+        <label style="font-size:0.84rem;color:#cbd5e1;">Review Count<input id="mpReviews" type="number" min="0" value="38" style="width:100%;margin-top:4px;padding:8px;border-radius:8px;border:1px solid #3b356e;background:#0b0a1d;color:#f8fafc;" /></label>
+      </div>
+      <div style="display:flex;gap:18px;flex-wrap:wrap;margin-bottom:10px;font-size:0.86rem;color:#cbd5e1;">
+        <label style="cursor:pointer;"><input id="mpPhone" type="checkbox" checked /> Phone Listed</label>
+        <label style="cursor:pointer;"><input id="mpWeb" type="checkbox" /> Website Listed</label>
+      </div>
+      <label style="display:block;font-size:0.84rem;color:#cbd5e1;margin-bottom:12px;">Sample Review / Listing Text
+        <textarea id="mpText" rows="2" style="width:100%;margin-top:4px;padding:8px;border-radius:8px;border:1px solid #3b356e;background:#0b0a1d;color:#f8fafc;">Tried calling twice, went straight to voicemail and never called back.</textarea>
+      </label>
+      <div style="background:#211d4a;border:1px solid #3b356e;border-radius:10px;padding:14px;">
+        <div style="font-size:1.35rem;font-weight:800;color:#fdba74;" id="mpScore">Opportunity Score: 100 / 100</div>
+        <div style="font-size:0.86rem;color:#a5b4fc;margin-top:4px;" id="mpTags">Pain Tags: Missed-Call Pain, No Website, Low Reviews, Rating Gap</div>
+        <pre id="mpCsv" style="margin:8px 0 0;font-size:0.78rem;color:#cbd5e1;white-space:pre-wrap;"></pre>
+      </div>
+    </div>
+
+    <div class="card">
       <img src="./screenshot-1280x800.png" alt="MapPulse Chrome Side Panel Screenshot" />
     </div>
 
@@ -79,5 +103,44 @@
       </ul>
     </div>
   </div>
+  <script>
+    (function () {
+      const PAIN = ['never called back', 'voicemail', 'no answer', 'hard to reach', 'no response', 'slow reply', 'unanswered', 'never returned', "couldn't get a hold"];
+      const el = (id) => document.getElementById(id);
+      function runAudit() {
+        const name = el('mpName').value.trim() || 'Unknown Business';
+        const rating = Number(el('mpRating').value);
+        const reviews = Number(el('mpReviews').value);
+        const hasPhone = el('mpPhone').checked;
+        const hasWeb = el('mpWeb').checked;
+        const text = el('mpText').value || '';
+        const lower = text.toLowerCase();
+        const quote = PAIN.find((p) => lower.includes(p)) || '';
+        let score = 0;
+        const tags = [];
+        if (quote) { score += 25; tags.push('Missed-Call Pain'); }
+        if (!hasWeb) { score += 20; tags.push('No Website'); }
+        if (Number.isFinite(reviews) && reviews < 100) { score += 15; tags.push('Low Reviews'); }
+        if (Number.isFinite(rating) && rating <= 4.5) { tags.push('Rating Gap'); }
+        if (Number.isFinite(rating) && rating >= 3.0 && rating <= 4.6) { score += 20; }
+        if (hasPhone) { score += 20; }
+        score = Math.min(100, score);
+        el('mpScore').textContent = `Opportunity Score: ${score} / 100`;
+        el('mpTags').textContent = `Pain Tags: ${tags.length ? tags.join(', ') : 'None detected'}`;
+        el('mpCsv').textContent = `"${name.replaceAll('"', '""')}","${Number.isFinite(rating) ? rating : ''}","${quote}","${score}","new"`;
+      }
+      el('mpSampleBtn').addEventListener('click', () => {
+        el('mpName').value = 'Apex Heating & Air';
+        el('mpRating').value = '4.2';
+        el('mpReviews').value = '38';
+        el('mpPhone').checked = true;
+        el('mpWeb').checked = false;
+        el('mpText').value = 'Tried calling twice, went straight to voicemail and never called back.';
+        runAudit();
+      });
+      ['mpName', 'mpRating', 'mpReviews', 'mpPhone', 'mpWeb', 'mpText'].forEach((id) => el(id).addEventListener('input', runAudit));
+      runAudit();
+    })();
+  </script>
 </body>
 </html>
