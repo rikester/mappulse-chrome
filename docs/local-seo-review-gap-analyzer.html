@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Local SEO Google Review-Gap Analyzer | MapPulse</title>
+  <meta name="description" content="Calculate exactly how many new 5-star Google reviews a local business needs to reach a 4.7+ star rating." />
+  <link rel="canonical" href="https://rikester.github.io/mappulse-chrome/local-seo-review-gap-analyzer.html" />
+  <style>
+    :root { --bg:#0b0a1d; --surface:#151230; --s2:#211d4a; --border:#3b356e; --text:#f8fafc; --muted:#a5b4fc; --accent:#f97316; --green:#22c55e; }
+    * { box-sizing:border-box; }
+    body { margin:0; font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif; background:var(--bg); color:var(--text); line-height:1.55; }
+    .wrap { max-width:960px; margin:0 auto; padding:34px 20px 60px; }
+    .nav { display:flex; gap:8px; flex-wrap:wrap; margin-bottom:20px; font-size:0.84rem; }
+    .nav a { color:#fdba74; text-decoration:none; padding:4px 10px; border:1px solid var(--border); border-radius:999px; background:var(--surface); }
+    .card { background:var(--surface); border:1px solid var(--border); border-radius:16px; padding:22px; margin-bottom:18px; }
+    .grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(200px,1fr)); gap:12px; }
+    label { display:block; font-size:0.86rem; color:#cbd5e1; }
+    input { width:100%; margin-top:4px; padding:8px; border-radius:8px; border:1px solid var(--border); background:var(--bg); color:var(--text); }
+    .btn-row { display:flex; gap:12px; flex-wrap:wrap; margin-top:14px; }
+    .btn { display:inline-block; background:var(--accent); color:#1f0a00; font-weight:800; padding:11px 18px; border-radius:10px; text-decoration:none; }
+    .btn-sec { background:#1e293b; color:var(--text); border:1px solid #334155; }
+    .btn-green { background:var(--green); color:#052e16; }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <nav class="nav">
+      <a href="./">&larr; MapPulse Home</a>
+      <a href="./google-maps-lead-audit-checklist.html">Audit Checklist</a>
+      <a href="./hvac-plumbing-lead-scorer.html">HVAC &amp; Plumbing Scorer</a>
+      <a href="./local-seo-review-gap-analyzer.html">Review-Gap Analyzer</a>
+    </nav>
+    <h1>Local SEO Google Review-Gap Analyzer</h1>
+    <p style="color:var(--muted);">Find out exactly how many consecutive 5-star Google reviews a business needs to lift its rating to your target.</p>
+    <div class="card">
+      <div class="grid">
+        <label>Current Star Rating<input id="curRating" type="number" step="0.1" min="1" max="5" value="4.1" /></label>
+        <label>Current Review Count<input id="curCount" type="number" min="1" value="45" /></label>
+        <label>Target Rating (max 4.9)<input id="target" type="number" step="0.1" min="1.1" max="4.9" value="4.7" /></label>
+      </div>
+      <div style="margin-top:16px;padding:14px;background:var(--s2);border-radius:10px;border:1px solid var(--border);">
+        <div style="font-size:1.5rem;font-weight:800;color:#fdba74;" id="neededOut">90 new 5-star reviews needed</div>
+        <div style="font-size:0.9rem;color:#cbd5e1;margin-top:4px;" id="noteOut">Brings total from 45 to 135 reviews at 4.7+ stars.</div>
+      </div>
+    </div>
+    <div class="card">
+      <strong>Spot rating gaps automatically on Google Maps &amp; route 5-star reviews with TradeAutopilot:</strong>
+      <div class="btn-row">
+        <a class="btn" href="https://addons.mozilla.org/en-US/firefox/addon/mappulse-lead-clipper/" target="_blank" rel="noopener">Install MapPulse on Firefox</a>
+        <a class="btn btn-sec" href="./mappulse-chrome-v1.0.0.zip" download>Download Chrome (.zip)</a>
+        <a class="btn btn-green" href="https://buy.stripe.com/cNi8wQein3S7c0z2qrdwc0d" target="_blank" rel="noopener">MapPulse Pro ($29/mo) &rarr;</a>
+        <a class="btn btn-sec" href="https://trade-autopilot.onrender.com/review" target="_blank" rel="noopener">5-Star Review Gate Demo &rarr;</a>
+      </div>
+    </div>
+  </div>
+  <script>
+    (function () {
+      const rEl = document.getElementById('curRating'), cEl = document.getElementById('curCount'), tEl = document.getElementById('target');
+      function update() {
+        const r = Math.min(5, Math.max(1, Number(rEl.value) || 4.1));
+        const n = Math.max(1, Number(cEl.value) || 1);
+        const t = Math.min(4.95, Math.max(1.1, Number(tEl.value) || 4.7));
+        if (r >= t) {
+          document.getElementById('neededOut').textContent = '0 new reviews needed (target already met!)';
+          document.getElementById('noteOut').textContent = `Current ${r.toFixed(1)} stars is already >= ${t.toFixed(1)}.`;
+          return;
+        }
+        const needed = Math.ceil((t * n - r * n) / (5 - t));
+        document.getElementById('neededOut').textContent = `${needed} consecutive 5-star reviews needed`;
+        document.getElementById('noteOut').textContent = `Lifts total from ${n} to ${n + needed} reviews to reach ${t.toFixed(1)} stars.`;
+      }
+      [rEl, cEl, tEl].forEach((e) => e.addEventListener('input', update));
+      update();
+    })();
+  </script>
+</body>
+</html>

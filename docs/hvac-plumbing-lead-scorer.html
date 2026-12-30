@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>HVAC &amp; Plumbing Agency Lead Value &amp; Missed-Call Scorer | MapPulse</title>
+  <meta name="description" content="Calculate monthly missed-call revenue leakage for HVAC and plumbing prospects and model your agency retainer ROI." />
+  <link rel="canonical" href="https://rikester.github.io/mappulse-chrome/hvac-plumbing-lead-scorer.html" />
+  <style>
+    :root { --bg:#0b0a1d; --surface:#151230; --s2:#211d4a; --border:#3b356e; --text:#f8fafc; --muted:#a5b4fc; --accent:#f97316; --green:#22c55e; }
+    * { box-sizing:border-box; }
+    body { margin:0; font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif; background:var(--bg); color:var(--text); line-height:1.55; }
+    .wrap { max-width:960px; margin:0 auto; padding:34px 20px 60px; }
+    .nav { display:flex; gap:8px; flex-wrap:wrap; margin-bottom:20px; font-size:0.84rem; }
+    .nav a { color:#fdba74; text-decoration:none; padding:4px 10px; border:1px solid var(--border); border-radius:999px; background:var(--surface); }
+    .card { background:var(--surface); border:1px solid var(--border); border-radius:16px; padding:22px; margin-bottom:18px; }
+    .grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(200px,1fr)); gap:12px; }
+    label { display:block; font-size:0.86rem; color:#cbd5e1; }
+    input { width:100%; margin-top:4px; padding:8px; border-radius:8px; border:1px solid var(--border); background:var(--bg); color:var(--text); }
+    .btn-row { display:flex; gap:12px; flex-wrap:wrap; margin-top:14px; }
+    .btn { display:inline-block; background:var(--accent); color:#1f0a00; font-weight:800; padding:11px 18px; border-radius:10px; text-decoration:none; }
+    .btn-sec { background:#1e293b; color:var(--text); border:1px solid #334155; }
+    .btn-green { background:var(--green); color:#052e16; }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <nav class="nav">
+      <a href="./">&larr; MapPulse Home</a>
+      <a href="./google-maps-lead-audit-checklist.html">Audit Checklist</a>
+      <a href="./hvac-plumbing-lead-scorer.html">HVAC &amp; Plumbing Scorer</a>
+      <a href="./local-seo-review-gap-analyzer.html">Review-Gap Analyzer</a>
+    </nav>
+    <h1>HVAC &amp; Plumbing Lead Value &amp; Missed-Call Scorer</h1>
+    <p style="color:var(--muted);">Quantify how much revenue a local contractor loses to voicemail so your agency or SaaS pitch closes with clear math.</p>
+    <div class="card">
+      <div class="grid">
+        <label>Est. Missed Calls / Week<input id="calls" type="number" min="1" value="6" /></label>
+        <label>Avg HVAC/Plumbing Job ($)<input id="job" type="number" min="50" step="25" value="650" /></label>
+        <label>Proposed Monthly Retainer ($)<input id="retainer" type="number" min="29" step="10" value="297" /></label>
+      </div>
+      <div style="margin-top:16px;padding:14px;background:var(--s2);border-radius:10px;border:1px solid var(--border);">
+        <div style="font-size:1.5rem;font-weight:800;color:#fdba74;" id="lostRev">$15,600/mo leaked to voicemail</div>
+        <div style="font-size:0.95rem;color:#cbd5e1;margin-top:4px;" id="roiMath">At a 40% SMS save rate ($6,240/mo recovered), a $297/mo system delivers 21x ROI.</div>
+      </div>
+    </div>
+    <div class="card">
+      <strong>Find high-pain HVAC &amp; plumbing leads and pair them with missed-call automation:</strong>
+      <div class="btn-row">
+        <a class="btn" href="https://addons.mozilla.org/en-US/firefox/addon/mappulse-lead-clipper/" target="_blank" rel="noopener">Install MapPulse on Firefox</a>
+        <a class="btn btn-sec" href="./mappulse-chrome-v1.0.0.zip" download>Download Chrome (.zip)</a>
+        <a class="btn btn-green" href="https://buy.stripe.com/cNi8wQein3S7c0z2qrdwc0d" target="_blank" rel="noopener">MapPulse Pro ($29/mo) &rarr;</a>
+        <a class="btn btn-sec" href="https://trade-autopilot.onrender.com" target="_blank" rel="noopener">TradeAutopilot Simulator &rarr;</a>
+      </div>
+    </div>
+  </div>
+  <script>
+    (function () {
+      const c = document.getElementById('calls'), j = document.getElementById('job'), r = document.getElementById('retainer');
+      function update() {
+        const calls = Math.max(0, Number(c.value) || 0), job = Math.max(0, Number(j.value) || 0), ret = Math.max(1, Number(r.value) || 1);
+        const leaked = Math.round(calls * 4 * job), saved = Math.round(leaked * 0.4), roi = Math.round(saved / ret);
+        document.getElementById('lostRev').textContent = `$${leaked.toLocaleString()}/mo leaked to voicemail`;
+        document.getElementById('roiMath').textContent = `At a 40% SMS save rate ($${saved.toLocaleString()}/mo recovered), a $${ret}/mo system delivers ${roi}x ROI.`;
+      }
+      [c, j, r].forEach((e) => e.addEventListener('input', update));
+      update();
+    })();
+  </script>
+</body>
+</html>
